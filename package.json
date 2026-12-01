@@ -1,0 +1,21 @@
+{
+  "name": "usp-bazaar-app",
+  "version": "1.0.0",
+  "description": "USP Bazaar — Official Marketplace Desktop & Web App (WWW.USP.COM)",
+  "main": "main.js",
+  "scripts": {
+    "start": "node desktop.js",
+    "electron": "electron .",
+    "web": "node server.js",
+    "test": "node tests/verify.js"
+  },
+  "keywords": [
+    "usp-bazaar",
+    "marketplace",
+    "desktop",
+    "webapp",
+    "pwa"
+  ],
+  "author": "USP Pvt. Ltd.",
+  "license": "ISC"
+}
