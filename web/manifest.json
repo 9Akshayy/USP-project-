@@ -1,0 +1,17 @@
+{
+  "name": "USP Bazaar — Official Marketplace",
+  "short_name": "USP Bazaar",
+  "description": "Shop FMCG, Clothing, Watches, Gifts, Gold, Silver & Grocery on WWW.USP.COM.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1f3f6",
+  "theme_color": "#2874f0",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

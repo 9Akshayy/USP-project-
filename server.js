@@ -17,9 +17,14 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-function startServer(port = PORT) {
+function startServer(port = PORT, host = process.env.HOST || '0.0.0.0') {
   const server = http.createServer((req, res) => {
     const cleanUrl = (req.url || '/').split('?')[0];
+    if (cleanUrl === '/health') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ status: 'ok', app: 'usp-bazaar' }));
+      return;
+    }
     let filePath = path.join(WEB_DIR, cleanUrl === '/' ? 'index.html' : cleanUrl);
 
     // Prevent directory traversal outside WEB_DIR
@@ -51,9 +56,10 @@ function startServer(port = PORT) {
 
   return new Promise((resolve, reject) => {
     server.on('error', reject);
-    server.listen(port, '127.0.0.1', () => {
+    server.listen(port, host, () => {
       const addr = server.address();
-      console.log(`USP Bazaar Web App running at http://127.0.0.1:${addr.port}`);
+      const displayHost = addr.address === '0.0.0.0' ? '127.0.0.1' : addr.address;
+      console.log(`USP Bazaar Web App running at http://${displayHost}:${addr.port}`);
       resolve(server);
     });
   });

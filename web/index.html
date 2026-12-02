@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2874f0">
+<title>USP Bazaar — Official Marketplace | WWW.USP.COM</title>
+<meta name="description" content="Shop FMCG, Clothing, Watches, Gifts, Gold, Silver & Grocery on WWW.USP.COM. 7-day returns, live tracking, secure payments & DigiLocker KYC.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== TOP PROMO BAR ===== -->
+<div class="top-promo-bar">
+  ⚡ Festive Bazaar Sale Live · Use Code <strong>USP15</strong> (15% Off ₹999+) or <strong>WELCOME100</strong> (₹100 Off ₹499+) · 🚚 Free Delivery ₹499+ · 🛡️ Clause 30 OTP Protected
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo" id="logoHome">
+      <span class="logo-name">USP Bazaar</span>
+      <span class="logo-tag">Explore <em>Plus</em> &nbsp;★&nbsp; WWW.USP.COM</span>
+    </a>
+
+    <div class="deliver-pill" id="deliverPill" title="Update delivery PIN code">
+      <span>📍</span>
+      <div>
+        <span style="opacity:.85">Deliver to</span>
+        <strong id="headerPinLabel">India · 400001</strong>
+      </div>
+    </div>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <select class="search-cat-sel" id="searchCatSel" aria-label="Search category">
+          <option value="All">All</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="Search Amazon/Flipkart style: watches, gold, rice, shirts..." autocomplete="off">
+        <button id="searchBtn" aria-label="Search">🔍</button>
+      </div>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <div class="header-actions">
+      <div class="user-menu-wrap" id="userMenuWrap">
+        <button class="btn-login" id="loginBtn"><span id="loginLabel">Login</span> <span id="loginCaret" style="font-size:10px;margin-left:3px;display:none">▾</span></button>
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#" id="dropdownOrders">📦 Orders &amp; Live Track</a>
+          <a href="#" id="dropdownPayments">💳 Payments &amp; Receipts</a>
+          <a href="#" id="dropdownWishlist">❤️ Wishlist (<span id="dropdownWishCount">0</span>)</a>
+          <a href="#" id="dropdownSeller">📋 Seller Desk</a>
+          <a href="#" id="dropdownAdmin">⚙️ Admin Desk</a>
+          <hr>
+          <button id="dropdownLogout" style="color:var(--red)">🚪 Logout</button>
+        </div>
+      </div>
+      <a href="#" class="header-link" id="headerTrackBtn">📍 Track</a>
+      <a href="#" class="header-link" id="headerSellerBtn">Become a Seller</a>
+      <a href="#" class="header-link" id="cartBtn">🛒 Cart <span class="cart-count" id="cartBadge">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CATEGORY NAV ===== -->
+<nav class="cat-nav">
+  <div class="cat-nav-inner" id="catNav"></div>
+</nav>
+
+<!-- ===== PORTAL TABS (Amazon Sub-Nav Strip) ===== -->
+<div class="portal-tabs">
+  <div class="portal-tabs-inner" id="portalTabs">
+    <div class="portal-tab active" data-p="shop">🛍️ Shop</div>
+    <div class="portal-tab" data-p="orders">📦 My Orders &amp; Live Tracking</div>
+    <div class="portal-tab" data-p="payments">💳 Payments &amp; Receipts</div>
+    <div class="portal-tab" data-p="seller">📋 Seller Portal</div>
+    <div class="portal-tab" data-p="admin">⚙️ Admin Desk</div>
+  </div>
+</div>
+
+<!-- ==================== SHOP VIEW ==================== -->
+<div class="portal-view active" id="view-shop">
+  <div style="max-width:1280px;margin:0 auto;padding:16px 16px 0">
+    <!-- Festive Hero Carousel -->
+    <div class="fk-carousel" id="fkCarousel">
+      <div class="fk-slides" id="fkSlides">
+        <div class="fk-slide" style="background:linear-gradient(135deg,#1e3c72,#2a5298)">
+          <div class="fk-slide-content">
+            <span class="fk-slide-tag">Festive Dhamaka ★ Clause 11</span>
+            <h2>Big Festive Bazaar — Up to 80% Off</h2>
+            <p>India's trusted marketplace across all 7 Sectors: FMCG, Cloths, Watches, Gifts, Gold, Silver &amp; Grocery!</p>
+            <button class="fk-slide-btn" id="slideBtnExplore">Explore Festive Deals</button>
+          </div>
+          <div style="font-size:80px;opacity:.9">🛍️</div>
+        </div>
+        <div class="fk-slide" style="background:linear-gradient(135deg,#b27900,#f7c948)">
+          <div class="fk-slide-content">
+            <span class="fk-slide-tag" style="background:#fff;color:#925d00">100% Hallmarked Quality</span>
+            <h2>Gold &amp; Silver Jewellery Gala</h2>
+            <p>Zero making charges on 24K micron gold &amp; 925 hallmarked silver jewellery. Direct from certified artisans.</p>
+            <button class="fk-slide-btn" data-slide-cat="Gold">Explore Gold &amp; Silver</button>
+          </div>
+          <div style="font-size:80px;opacity:.9">💍</div>
+        </div>
+        <div class="fk-slide" style="background:linear-gradient(135deg,#11998e,#38ef7d)">
+          <div class="fk-slide-content">
+            <span class="fk-slide-tag" style="background:#fff;color:#117a43">Farm Fresh Delivery</span>
+            <h2>Daily Grocery &amp; Organic Pantry</h2>
+            <p>Aged basmati rice, stone-ground whole wheat, cold-pressed oils. Free delivery on orders ₹499+.</p>
+            <button class="fk-slide-btn" data-slide-cat="Grocery">Order Grocery</button>
+          </div>
+          <div style="font-size:80px;opacity:.9">🛒</div>
+        </div>
+        <div class="fk-slide" style="background:linear-gradient(135deg,#833ab4,#fd1d1d)">
+          <div class="fk-slide-content">
+            <span class="fk-slide-tag" style="background:#fff;color:#833ab4">Trending Styles</span>
+            <h2>Fashion &amp; Luxury Watches</h2>
+            <p>Pure cotton casuals, denim jeans, &amp; sports chronographs starting at ₹499 with 7-Day Easy Returns.</p>
+            <button class="fk-slide-btn" data-slide-cat="Watches">Discover Watches</button>
+          </div>
+          <div style="font-size:80px;opacity:.9">⌚</div>
+        </div>
+      </div>
+      <div class="fk-carousel-nav prev" id="carouselPrev">‹</div>
+      <div class="fk-carousel-nav next" id="carouselNext">›</div>
+      <div class="fk-carousel-dots" id="carouselDots">
+        <span class="fk-dot active" data-slide="0"></span>
+        <span class="fk-dot" data-slide="1"></span>
+        <span class="fk-dot" data-slide="2"></span>
+        <span class="fk-dot" data-slide="3"></span>
+      </div>
+    </div>
+
+    <!-- Amazon-Style 4-Card Showcase Section -->
+    <div class="az-showcase">
+      <div class="az-box">
+        <h3>Revamp Your Style</h3>
+        <div class="az-mini-grid">
+          <div class="az-mini-item" data-jump-cat="Watches"><div class="emo">⌚</div><span>Luxury Watches</span></div>
+          <div class="az-mini-item" data-jump-cat="Cloths"><div class="emo">👕</div><span>Cotton Shirts</span></div>
+          <div class="az-mini-item" data-jump-cat="Cloths"><div class="emo">👖</div><span>Denim Jeans</span></div>
+          <div class="az-mini-item" data-jump-cat="Gift Items"><div class="emo">🎁</div><span>Gift Hampers</span></div>
+        </div>
+        <span class="az-box-link" data-jump-cat="Watches">Explore Fashion &amp; Watches →</span>
+      </div>
+      <div class="az-box">
+        <h3>Hallmarked Gold &amp; Silver</h3>
+        <div class="az-mini-grid">
+          <div class="az-mini-item" data-jump-cat="Gold"><div class="emo">💍</div><span>24K Gold Plated</span></div>
+          <div class="az-mini-item" data-jump-cat="Silver"><div class="emo">🥈</div><span>925 Silver Sets</span></div>
+          <div class="az-mini-item" data-jump-cat="Silver"><div class="emo">✨</div><span>Toe Rings</span></div>
+          <div class="az-mini-item" data-jump-cat="Gift Items"><div class="emo">💝</div><span>Festive Combos</span></div>
+        </div>
+        <span class="az-box-link" data-jump-cat="Gold">See Jewellery Store →</span>
+      </div>
+      <div class="az-box">
+        <h3>Daily Grocery &amp; FMCG</h3>
+        <div class="az-mini-grid">
+          <div class="az-mini-item" data-jump-cat="Grocery"><div class="emo">🌾</div><span>Organic Flour</span></div>
+          <div class="az-mini-item" data-jump-cat="Grocery"><div class="emo">🍚</div><span>Basmati Rice</span></div>
+          <div class="az-mini-item" data-jump-cat="FMCG"><div class="emo">🧴</div><span>Skincare Kits</span></div>
+          <div class="az-mini-item" data-jump-cat="FMCG"><div class="emo">🥥</div><span>Cold-Pressed Oil</span></div>
+        </div>
+        <span class="az-box-link" data-jump-cat="Grocery">Shop Pantry Essentials →</span>
+      </div>
+      <div class="az-box">
+        <h3>Live Tracking &amp; Payments</h3>
+        <div style="font-size:12px;color:#444;margin-bottom:10px;line-height:1.5">
+          Track India Post parcels live with <strong>Clause 30 OTP</strong> &amp; view verified <strong>Payment Receipts</strong>.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+          <input type="text" id="homeTrackInput" placeholder="Enter Order ID or AWB" style="padding:8px 10px;border:1px solid var(--border);border-radius:3px;font-size:12.5px">
+          <button class="btn-primary" id="homeTrackBtn" style="padding:8px;font-size:12px">📍 Track Package Live</button>
+        </div>
+        <span class="az-box-link" id="homePaymentsLink">💳 View Payment Receipts →</span>
+      </div>
+    </div>
+
+    <!-- Deals of the Day Strip -->
+    <div class="fk-deals-strip">
+      <div class="fk-deals-left">
+        <div class="fk-deals-title">⚡ Deals of the Day</div>
+        <div class="fk-timer">
+          <span>Ends in</span>
+          <span class="fk-timer-box" id="dealHour">16</span>h :
+          <span class="fk-timer-box" id="dealMin">42</span>m :
+          <span class="fk-timer-box" id="dealSec">19</span>s
+        </div>
+      </div>
+      <button class="btn-primary" id="viewAllDealsBtn" style="font-size:12px;padding:8px 18px">VIEW ALL DEALS</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div class="card">
+        <div class="filter-title">Categories</div>
+        <div class="filter-group" id="sidebarCats"></div>
+      </div>
+      <div class="card">
+        <div class="filter-title">Brand Type</div>
+        <div class="filter-group">
+          <label><input type="checkbox" class="brandCk" value="usp_brand"> USP Official</label>
+          <label><input type="checkbox" class="brandCk" value="branded"> Verified Branded</label>
+          <label><input type="checkbox" class="brandCk" value="local"> Local Seller</label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="filter-title">Price Range</div>
+        <div class="filter-group">
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input type="number" id="minPrice" placeholder="Min ₹" style="width:50%;padding:6px;border:1px solid var(--border);border-radius:2px;font-size:12px">
+            <input type="number" id="maxPrice" placeholder="Max ₹" style="width:50%;padding:6px;border:1px solid var(--border);border-radius:2px;font-size:12px">
+          </div>
+          <button class="btn-primary btn-block" style="font-size:11px;padding:6px" id="applyPriceBtn">Apply</button>
+          <button class="btn-secondary btn-block" style="font-size:11px;padding:6px;margin-top:6px" id="clearFiltersBtn">Clear All</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="filter-title">PIN Code Check</div>
+        <div class="filter-group">
+          <input type="text" id="pinInput" maxlength="6" placeholder="Enter 6-digit PIN" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:2px;margin-bottom:6px;font-size:12px">
+          <button class="btn-secondary btn-block" style="font-size:11px;padding:6px" id="checkPinBtn">Check Delivery</button>
+          <div id="pinResult" style="margin-top:6px;font-size:11px"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+        <div>
+          <h2 style="font-size:18px;font-weight:800" id="sectorTitle">All Products</h2>
+          <span style="font-size:12px;color:var(--gray)" id="resultCount">Loading...</span>
+        </div>
+        <select id="sortSelect" style="padding:8px 12px;border:1px solid var(--border);border-radius:2px;font-size:12px;background:#fff">
+          <option value="default">Sort: Relevance</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="discount">Discount %</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="icon">🔍</div>
+        <p>No products found matching your filters.</p>
+      </div>
+
+      <!-- Recently Viewed Strip -->
+      <div class="recent-strip" id="recentSection" style="display:none">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">👀 Recently Viewed Items</h3>
+        <div class="recent-row" id="recentRow"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== ORDERS & LIVE TRACKING VIEW ==================== -->
+<div class="portal-view" id="view-orders">
+  <div style="max-width:980px;margin:0 auto;padding:24px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="font-size:19px;font-weight:800">📦 My Orders &amp; Live Shipment Tracking</h2>
+        <span id="orderUserBadge" style="font-size:12px;color:var(--gray)"></span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-secondary" id="backToShopBtn">← Back to Shop</button>
+        <button class="btn-secondary" id="refreshOrdersBtn">🔄 Refresh</button>
+        <button class="btn-danger" id="logoutBtn" style="display:none">Logout</button>
+      </div>
+    </div>
+
+    <!-- Live AWB / Order ID Search Bar -->
+    <div class="card">
+      <div class="card-body" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span style="font-weight:800;font-size:13px"><span class="live-dot"></span>Live Track by Order ID / India Post AWB:</span>
+        <input type="text" id="ordersTrackInput" placeholder="e.g. ORD123456 or INPOST..." style="flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--border);border-radius:3px;font-size:13px">
+        <button class="btn-primary" id="ordersTrackBtn">Track Live</button>
+      </div>
+    </div>
+
+    <div id="myOrdersBox"></div>
+  </div>
+</div>
+
+<!-- ==================== PAYMENTS & RECEIPTS VIEW ==================== -->
+<div class="portal-view" id="view-payments">
+  <div style="max-width:980px;margin:0 auto;padding:24px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="font-size:19px;font-weight:800">💳 Payments Received &amp; Transaction Receipts</h2>
+        <span style="font-size:12px;color:var(--gray)">Real-time UPI, Card, Net Banking &amp; COD Payment Verification Ledger</span>
+      </div>
+      <button class="btn-secondary" id="payBackToShopBtn">← Back to Shop</button>
+    </div>
+    <div id="myPaymentsBox"></div>
+  </div>
+</div>
+
+<!-- ==================== SELLER VIEW ==================== -->
+<div class="portal-view" id="view-seller">
+  <div style="max-width:940px;margin:0 auto;padding:24px 16px">
+    <div class="subtabs" id="sellerTabs">
+      <div class="subtab active" data-st="reg">📝 DigiLocker Registration</div>
+      <div class="subtab" data-st="dash">📊 Seller Dashboard &amp; Payouts</div>
+    </div>
+
+    <div id="selTab-reg">
+      <div class="card">
+        <div class="card-head">Seller KYC Registration (DigiLocker Verified)</div>
+        <div class="card-body">
+          <form id="sellerRegForm">
+            <div class="form-row">
+              <div class="field"><label>Company Name *</label><input required name="company_name" placeholder="Business / Company name"></div>
+              <div class="field"><label>Owner Full Name *</label><input required name="owner_name" placeholder="Full legal name"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>GST Number *</label><input required name="gst" placeholder="22AAAAA0000A1Z5"></div>
+              <div class="field"><label>PAN *</label><input required name="pan" placeholder="ABCDE1234F"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Phone *</label><input required name="phone" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
+              <div class="field"><label>Email *</label><input required name="email" type="email" placeholder="seller@email.com"></div>
+            </div>
+            <div class="field"><label>Business Address *</label><textarea required name="address" rows="2" placeholder="Full registered address"></textarea></div>
+            <div class="field"><label>Sector Category</label>
+              <select name="category" id="selCatSelect"></select>
+            </div>
+            <div id="selRegMsg" class="msg-area"></div>
+            <button type="submit" class="btn-primary btn-block" style="margin-top:12px">Submit DigiLocker KYC Registration</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="selTab-dash" style="display:none">
+      <div class="card">
+        <div class="card-head">Seller Phone OTP Login</div>
+        <div class="card-body">
+          <div id="selLoginBox">
+            <div class="field"><label>Registered Phone</label><input id="selPhone" maxlength="10" placeholder="Enter your 10-digit registered phone"></div>
+            <button class="btn-orange" id="selSendOtpBtn" style="margin-top:8px">SEND OTP</button>
+          </div>
+          <div id="selOtpBox" style="display:none">
+            <p style="font-size:13px;margin-bottom:8px">Enter OTP sent to <strong id="selOtpPhone"></strong></p>
+            <div class="otp-row">
+              <input class="otp-input" maxlength="1" id="sotp1"><input class="otp-input" maxlength="1" id="sotp2">
+              <input class="otp-input" maxlength="1" id="sotp3"><input class="otp-input" maxlength="1" id="sotp4">
+            </div>
+            <span id="selOtpCode" style="font-size:12px;color:var(--green);font-weight:700"></span>
+            <button class="btn-blue" id="selVerifyOtpBtn" style="margin-top:8px">VERIFY &amp; LOGIN</button>
+          </div>
+          <div id="selLoginMsg" class="msg-area"></div>
+        </div>
+      </div>
+      <div id="selDashContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN VIEW ==================== -->
+<div class="portal-view" id="view-admin">
+  <div style="max-width:1160px;margin:0 auto;padding:24px 16px">
+    <div class="subtabs" id="adminTabs">
+      <div class="subtab active" data-at="sellers">Sellers</div>
+      <div class="subtab" data-at="products">Products</div>
+      <div class="subtab" data-at="addprod">Add Product</div>
+      <div class="subtab" data-at="orders">Orders &amp; Dispatch</div>
+      <div class="subtab" data-at="payments">💳 Payments &amp; Settlements</div>
+    </div>
+    <div id="admTab-sellers"><div id="adminSellersBox"></div></div>
+    <div id="admTab-products" style="display:none"><div id="adminProductsBox"></div></div>
+    <div id="admTab-addprod" style="display:none">
+      <div class="card">
+        <div class="card-head">Publish Product to Live Marketplace</div>
+        <div class="card-body">
+          <form id="adminProdForm">
+            <div class="form-row">
+              <div class="field"><label>Seller</label><select name="seller_id" id="admSellerSel"></select></div>
+              <div class="field"><label>Category</label><select name="category" id="admCatSel"></select></div>
+            </div>
+            <div class="field"><label>Product Name *</label><input required name="name" placeholder="Product title"></div>
+            <div class="form-row">
+              <div class="field"><label>Selling Price ₹ *</label><input required name="price" type="number" min="1"></div>
+              <div class="field"><label>MRP ₹</label><input name="mrp" type="number" min="1"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Discount %</label><input name="discount_percent" type="number" min="0" max="99" value="0"></div>
+              <div class="field"><label>Stock Qty</label><input name="stock" type="number" min="0" value="10"></div>
+            </div>
+            <div class="field"><label>Brand Type</label>
+              <select name="brand_type"><option value="usp_brand">USP Official</option><option value="branded">Verified Branded</option><option value="local">Local Seller</option></select>
+            </div>
+            <div class="field"><label>Image URL</label><input name="image_url" placeholder="https://..."></div>
+            <div class="field"><label>Description</label><textarea name="description" rows="2" placeholder="Product details..."></textarea></div>
+            <div id="admProdMsg" class="msg-area"></div>
+            <button type="submit" class="btn-primary btn-block" style="margin-top:10px">Publish Product</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="admTab-orders" style="display:none"><div id="adminOrdersBox"></div></div>
+    <div id="admTab-payments" style="display:none"><div id="adminPaymentsBox"></div></div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL MODAL ===== -->
+<div class="modal-overlay" id="prodModal">
+  <div class="modal" style="max-width:880px;width:100%">
+    <button class="modal-close" id="closeProdModal">✕</button>
+    <div id="prodModalContent"></div>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal login-modal">
+    <button class="modal-close" id="closeLoginModal" style="color:#999">✕</button>
+    <div class="login-left">
+      <div>
+        <h2>Login</h2>
+        <p>Get access to your Orders, Live Tracking, Payment Receipts, Wishlist and Recommendations on <strong>WWW.USP.COM</strong></p>
+      </div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:56px;opacity:.8">🛍️</div>
+        <div class="login-left-footer">USP BAZAAR ★ EXPLORE PLUS</div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div id="loginStep1">
+        <label style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:10px">Enter Your Email Address</label>
+        <div class="input-underline">
+          <span>📧</span>
+          <input type="email" id="loginEmail" placeholder="your@email.com">
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label>Mobile Number (for delivery)</label>
+          <div class="input-underline">
+            <span>+91</span>
+            <input type="tel" id="loginPhone" maxlength="10" placeholder="10-digit mobile number">
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--gray);margin:12px 0;line-height:1.5">
+          By continuing, you agree to USP Pvt. Ltd. <a href="#" style="color:var(--blue)">Terms of Use</a> and <a href="#" style="color:var(--blue)">Privacy Policy</a>.
+        </p>
+        <button class="btn-orange" id="sendOtpBtn">SEND OTP TO EMAIL</button>
+        <div id="loginMsg1" class="msg-area"></div>
+      </div>
+      <div id="loginStep2" style="display:none">
+        <p style="font-size:13px;margin-bottom:6px">📧 Real OTP sent to <strong id="otpTargetEmail">...</strong> <button id="changeEmailBtn" style="color:var(--blue);font-weight:700;font-size:12px;text-decoration:underline;background:none;border:none;cursor:pointer;margin-left:4px">Change</button></p>
+        <p style="font-size:11px;color:var(--gray);margin-bottom:12px">Check your email inbox (and spam folder) for the 6-digit code</p>
+        <div class="otp-row">
+          <input class="otp-input" maxlength="1" id="otp1"><input class="otp-input" maxlength="1" id="otp2">
+          <input class="otp-input" maxlength="1" id="otp3"><input class="otp-input" maxlength="1" id="otp4">
+          <input class="otp-input" maxlength="1" id="otp5"><input class="otp-input" maxlength="1" id="otp6">
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-bottom:12px">
+          <span id="otpTimer">Resend in 60s</span>
+          <button id="resendOtpBtn" style="color:var(--blue);font-weight:700;font-size:12px;background:none;border:none;cursor:pointer;display:none">Resend OTP</button>
+        </div>
+        <div id="nameField" class="field" style="display:none">
+          <label>Your Name (for Deliveries)</label>
+          <input id="newUserName" placeholder="e.g. Rahul Sharma">
+        </div>
+        <button class="btn-blue" id="verifyOtpBtn">VERIFY &amp; CONTINUE</button>
+        <div id="loginMsg2" class="msg-area"></div>
+      </div>
+      <div style="font-size:11px;text-align:center;color:var(--blue);font-weight:700;margin-top:20px">
+        ✅ Real OTP — Sent to your Email — UNLIMITED FREE
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="drawer-bg" id="drawerBg"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Shopping Cart</h3>
+    <button class="modal-close" id="closeDrawer" style="position:static">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+
+<!-- ===== LIVE TRACKING MODAL ===== -->
+<div class="modal-overlay" id="liveTrackModal">
+  <div class="modal" style="max-width:660px;width:100%;padding:24px">
+    <button class="modal-close" id="closeLiveTrackModal">✕</button>
+    <div id="liveTrackContent"></div>
+  </div>
+</div>
+
+<!-- ===== PAYMENT RECEIPT MODAL ===== -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal" style="max-width:560px;width:100%;padding:24px">
+    <button class="modal-close" id="closeReceiptModal">✕</button>
+    <div id="receiptContent"></div>
+    <div class="invoice-print-actions" style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn-primary" style="flex:1" id="printReceiptBtn">🖨️ Print Payment Receipt</button>
+      <button class="btn-secondary" style="flex:1" id="closeReceiptBtn2">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELIVERY OTP MODAL ===== -->
+<div class="modal-overlay" id="otpDeliveryModal">
+  <div class="modal" style="max-width:520px;width:100%">
+    <button class="modal-close" id="closeDeliveryOtp">✕</button>
+    <div id="deliveryOtpContent"></div>
+  </div>
+</div>
+
+<!-- ===== 7-DAY RETURN MODAL ===== -->
+<div class="modal-overlay" id="returnModal">
+  <div class="modal" style="max-width:540px;width:100%;padding:24px">
+    <button class="modal-close" id="closeReturnModal">✕</button>
+    <h3 style="font-size:18px;font-weight:800;margin-bottom:6px">↩️ 7-Day Easy Return &amp; Replacement</h3>
+    <p style="font-size:12px;color:var(--gray);margin-bottom:16px">Clause 31: India Post reverse pickup within 48 hours</p>
+    <div id="returnOrderInfo" style="background:#f8f9fa;border:1px solid var(--border);border-radius:4px;padding:12px;margin-bottom:16px;font-size:13px"></div>
+    <form id="returnForm">
+      <div class="field">
+        <label>Reason for Return *</label>
+        <select required id="returnReason" style="padding:10px">
+          <option value="">Select a reason</option>
+          <option value="Damaged / Defective product received">Damaged / Defective product received</option>
+          <option value="Wrong item or color sent">Wrong item or color sent</option>
+          <option value="Quality not as expected / described">Quality not as expected / described</option>
+          <option value="Size or fit issue">Size or fit issue</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Additional Comments / Issue Details</label>
+        <textarea id="returnComments" rows="2" placeholder="Describe the reason for return..."></textarea>
+      </div>
+      <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:4px;padding:12px;font-size:11.5px;color:#856404;margin-bottom:16px">
+        <strong>⚠️ Clause 31 Inspection Policy:</strong> Item must be unused in its original box with all tags intact. Products with physical damage, sweat, or liquid damage caused by customer cannot be accepted.
+      </div>
+      <button type="submit" class="btn-primary btn-block" style="padding:12px">SUBMIT RETURN REQUEST</button>
+    </form>
+    <div id="returnResultMsg" class="msg-area"></div>
+  </div>
+</div>
+
+<!-- ===== INVOICE MODAL ===== -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal" style="max-width:640px;width:100%;padding:24px">
+    <button class="modal-close" id="closeInvoiceModal">✕</button>
+    <div id="invoiceContent"></div>
+    <div class="invoice-print-actions" style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-primary" style="flex:1" id="printInvoiceBtn">🖨️ Print Tax Invoice</button>
+      <button class="btn-secondary" style="flex:1" id="closeInvoiceBtn2">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HELP MODAL ===== -->
+<div class="modal-overlay" id="helpModal">
+  <div class="modal" style="max-width:480px;width:100%;padding:24px">
+    <button class="modal-close" id="closeHelpModal">✕</button>
+    <h3 style="font-size:18px;font-weight:800;margin-bottom:6px">💬 USP Bazaar Help &amp; Support</h3>
+    <p style="font-size:12px;color:var(--gray);margin-bottom:16px">Queries resolved within 15–30 minutes · Official Support Desk</p>
+    <div style="display:grid;gap:10px;font-size:13px">
+      <div style="background:#f8f9fa;border:1px solid var(--border);border-radius:4px;padding:12px">
+        <strong>📞 Toll-Free Helpline:</strong> 1800-USP-CARE
+      </div>
+      <div style="background:#f8f9fa;border:1px solid var(--border);border-radius:4px;padding:12px">
+        <strong>💬 WhatsApp Support:</strong> +91 9876543210
+      </div>
+      <div style="background:#f8f9fa;border:1px solid var(--border);border-radius:4px;padding:12px">
+        <strong>✉ Email Support:</strong> support@usp.com · grievance@usp.com
+      </div>
+      <div style="background:var(--blue-light);border:1px solid #c5d9fb;border-radius:4px;padding:12px;font-size:12px;color:#1a3c7a">
+        <strong>Clause 30 &amp; 31 Protection:</strong> Always verify your 4-digit Handover OTP with India Post personnel at delivery. Eligible items carry 7-day easy replacement.
+      </div>
+    </div>
+    <button class="btn-primary btn-block" style="margin-top:16px" id="closeHelpBtn2">Got It</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="waToast">
+  <div style="font-size:24px">💬</div>
+  <div>
+    <div style="font-weight:800;font-size:13px;margin-bottom:2px">USP Bazaar Alert</div>
+    <div style="font-size:12px;opacity:.9" id="waToastText"></div>
+  </div>
+</div>
+
+<!-- ===== HELP BTN ===== -->
+<button class="help-btn" id="helpBtn">💬 Help</button>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div><h5>About USP Pvt. Ltd.</h5><a href="#">Company Profile</a><a href="#">Brand &amp; Trademark</a><a href="#">Careers</a></div>
+    <div><h5>Customer Help</h5><a href="#" id="footTrack">Live Track Order</a><a href="#" id="footPayments">Payments &amp; Receipts</a><a href="#" id="footReturnPolicy">7-Day Return Policy</a><a href="#" id="footLogistics">India Post Logistics</a></div>
+    <div><h5>Policy</h5><a href="#">Terms &amp; Conditions</a><a href="#">Privacy &amp; KYC Security</a><a href="#">Grievance Redressal</a></div>
+    <div><h5>Sell on USP</h5><a href="#" id="footSeller">Seller Registration</a><a href="#">12-Factor Price Bifurcation</a><a href="#" id="footAdmin">Admin Desk</a></div>
+    <div><h5>Contact Us</h5><a href="mailto:support@usp.com">support@usp.com</a><a href="mailto:grievance@usp.com">grievance@usp.com</a><a href="mailto:md@usp.com">md@usp.com</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 USP Pvt. Ltd. (WWW.USP.COM). All rights reserved. Desktop &amp; Web App.</div>
+</footer>
+
+<!-- ===== SUPABASE CDN (UMD — works on file:// and http://) ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ function findBrowser() {
 }
 
 async function launchDesktopApp() {
-  const server = await startServer(0);
+  const server = await startServer(0, '127.0.0.1');
   const { port } = server.address();
   const appUrl = `http://127.0.0.1:${port}/`;
 
